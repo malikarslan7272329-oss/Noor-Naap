@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NOOR NAP</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14213d">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f9;--c:#fff;--t:#14213d;--n:#14213d;--g:#c9a227;--b:#d9dde7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1424;--c:#16213a;--t:#eef1f8;--n:#c9a227;--b:#2b3858;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1424;--c:#16213a;--t:#eef1f8;--n:#c9a227;--b:#2b3858;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif}
+body.ur{font-family:'Noto Nastaliq Urdu','Noto Sans Arabic',serif;line-height:2}
+header{background:#14213d;color:#c9a227;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+header b{font-size:20px;letter-spacing:1px}header small{display:block;color:#fff;font-size:10px}
+main{padding:12px;max-width:760px;margin:auto;padding-bottom:80px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#14213d;display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;background:none;border:0;color:#fff;padding:12px 4px;font-size:14px}nav button.on{color:#c9a227;border-top:3px solid #c9a227}
+.card{background:var(--c);border:1px solid var(--b);border-radius:12px;padding:12px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.st{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:22px;color:var(--n)}.st span{font-size:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--b);border-radius:8px;background:var(--c);color:var(--t);font:inherit;margin:3px 0 8px}
+label{font-size:13px;opacity:.85}
+button.b{background:#14213d;color:#c9a227;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;margin:3px}
+button.g{background:#c9a227;color:#14213d}button.r{background:#b3261e;color:#fff}button.o{background:none;border:1px solid var(--n);color:var(--n)}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.it{padding:10px;border-bottom:1px solid var(--b);cursor:pointer}.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:#c9a227;color:#14213d}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--b);padding:6px;text-align:start}
+.big{font-size:18px;padding:14px}#toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#1b7f3b;color:#fff;padding:10px 18px;border-radius:20px;z-index:9;display:none}
+.sheet{background:#fff;color:#000;padding:14px;border:2px solid #14213d}.sheet h2{margin:0;text-align:center;color:#14213d}
+@media print{header,nav,.np,#toast{display:none!important}body{background:#fff}main{padding:0;max-width:none}.sheet{border:0}.card{border:0}}
+</style></head><body>
+<header><div><b>NOOR NAP</b><small>DIGITAL TAILOR MANAGEMENT SYSTEM</small></div><div><button class="b o" style="color:#c9a227;border-color:#c9a227;padding:6px 10px" onclick="togLang()">اردو / EN</button><button class="b o" style="color:#c9a227;border-color:#c9a227;padding:6px 10px" onclick="togTheme()">◐</button></div></header>
+<div id="toast"></div><main id="m"></main>
+<nav><button id="n_home" onclick="go('home')"></button><button id="n_orders" onclick="go('orders')"></button><button id="n_set" onclick="go('set')"></button></nav>
+<script>
+const T={home:['ہوم','Home'],orders:['آرڈرز','Orders'],set:['سیٹنگز','Settings'],search:['نام، موبائل نمبر، آخری ہندسے یا ID تلاش کریں','Search name, mobile, last digits or ID'],addc:['نیا کسٹمر','New Customer'],name:['نام','Name'],phone:['موبائل نمبر','Mobile Number'],gender:['قسم','Category'],male:['مردانہ','Men'],female:['زنانہ','Women'],addr:['پتہ','Address'],notes:['نوٹس','Notes'],done:['محفوظ کریں / DONE','DONE / Save'],edit:['ایڈٹ','EDIT'],del:['حذف','Delete'],print:['پرنٹ','PRINT'],saved:['کامیابی سے محفوظ ہو گیا','Saved Successfully'],cust:['کل کسٹمرز','Total Customers'],men:['مردانہ کسٹمرز','Men Customers'],wom:['زنانہ کسٹمرز','Women Customers'],meas:['کل ناپ','Total Measurements'],ord:['کل آرڈرز','Total Orders'],pend:['زیر التواء آرڈرز','Pending Orders'],ready:['تیار آرڈرز','Ready Orders'],deliv:['ڈیلیور شدہ','Delivered'],today:['آج کی ڈیلیوری','Today Deliveries'],due:['باقی ادائیگیاں','Pending Payments'],inc:['آج کی آمدنی','Today Income'],minc:['ماہانہ آمدنی','Monthly Income'],overdue:['تاخیر شدہ ڈیلیوری','Overdue Deliveries'],newm:['نیا ناپ','New Measurement'],copym:['پچھلے ناپ سے کاپی','Copy Previous'],neword:['نیا آرڈر','New Order'],hist:['ناپ کی تاریخ','Measurement History'],unit:['اکائی','Unit'],date:['تاریخ','Date'],custom:['اضافی ناپ','Custom Measurement'],addf:['+ فیلڈ شامل کریں','+ Add Field'],price:['سلائی قیمت','Stitching Price'],adv:['ایڈوانس','Advance'],bal:['بقایا','Balance'],paid:['ادا شدہ','Paid'],total:['کل رقم','Total'],status:['حالت','Status'],ddate:['ڈیلیوری تاریخ','Delivery Date'],odate:['آرڈر تاریخ','Order Date'],cloth:['لباس کی قسم','Clothing Type'],fabric:['کپڑا','Fabric'],qty:['تعداد','Qty'],instr:['ہدایات','Instructions'],addpay:['ادائیگی شامل کریں','Add Payment'],amt:['رقم','Amount'],receipt:['رسید','Receipt'],back:['واپس','Back'],shop:['دکان کا نام','Shop Name'],shopaddr:['دکان کا پتہ','Shop Address'],shopph:['دکان فون','Shop Phone'],cur:['کرنسی','Currency'],foot:['رسید فوٹر','Receipt Footer'],bk:['بیک اپ ڈاؤنلوڈ','Download Backup'],rs:['بیک اپ بحال کریں','Restore Backup'],lastbk:['آخری بیک اپ','Last backup'],pl:['پرنٹ زبان','Print Language'],bi:['دونوں زبانیں','Bilingual'],ask:['کیا آپ واقعی حذف کرنا چاہتے ہیں؟','Delete this record? This cannot be undone.'],dup:['یہ نمبر پہلے سے موجود ہے۔ موجودہ ریکارڈ کھولا جا رہا ہے۔','This number already exists. Opening the existing record.'],req:['نام اور موبائل نمبر ضروری ہیں','Name and mobile number are required'],sign:['دستخط','Signature'],none:['کوئی ریکارڈ نہیں','No records'],pays:['ادائیگیاں','Payments'],refm:['ناپ حوالہ','Measurement Ref'],dupp:['یہ ادائیگی پہلے درج ہو چکی ہے۔ دوبارہ شامل کریں؟','Same payment already recorded. Add again?'],hint:['⚠ ڈیٹا اس براؤزر میں محفوظ ہے۔ باقاعدگی سے بیک اپ لیں۔','⚠ Data is stored in this browser. Take regular backups.'],sch:['صاف کریں','Clear']};
+const MEN=[['shirtL','قمیض کی لمبائی','Shirt Length'],['chest','چھاتی','Chest'],['waist','کمر','Waist'],['hip','کولہے','Hip'],['shoulder','کندھا','Shoulder'],['sleeve','بازو','Sleeve Length'],['armhole','بغل','Armhole'],['collar','کالر','Collar'],['cuff','کف','Cuff'],['shL','شلوار لمبائی','Shalwar Length'],['shW','شلوار کمر','Shalwar Waist'],['thigh','ران','Thigh'],['knee','گھٹنا','Knee'],['bottom','پائنچہ','Bottom']];
+const WOM=[['shirtL','قمیض لمبائی','Kameez Length'],['chest','چھاتی','Chest'],['waist','کمر','Waist'],['hip','کولہے','Hip'],['shoulder','کندھا','Shoulder'],['sleeve','بازو','Sleeve Length'],['armhole','بغل','Armhole'],['neck','گلا','Neck'],['daman','دامن','Daman'],['ghera','گھیر','Ghera'],['trL','ٹراؤزر لمبائی','Trouser Length'],['trW','ٹراؤزر کمر','Trouser Waist'],['trH','ٹراؤزر ہپ','Trouser Hip'],['bottom','پائنچہ','Bottom']];
+const ST=[['New','نیا'],['In Progress','جاری'],['Ready','تیار'],['Delivered','ڈیلیور'],['Cancelled','منسوخ']];
+let db={c:[],m:[],o:[],p:[],shop:{name:'My Tailor Shop',addr:'',ph:'',cur:'Rs',foot:'شکریہ / Thank you'},lang:'ur',theme:'',bk:'',n:{c:0,o:0,m:0}};
+try{let s=localStorage.getItem('noornap');if(s)db=Object.assign(db,JSON.parse(s))}catch(e){}
+let S={v:'home',a:null,q:'',f:'',pl:'both'};
+const $=i=>document.getElementById(i),e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const t=k=>T[k][db.lang=='ur'?0:1],tt=(k,l)=>l=='ur'?T[k][0]:l=='en'?T[k][1]:T[k][0]+' / '+T[k][1];
+const today=()=>new Date().toISOString().slice(0,10),cur=()=>e(db.shop.cur||'');
+function save(){try{localStorage.setItem('noornap',JSON.stringify(db))}catch(x){toast('Storage error – export backup!')}}
+function toast(m){let x=$('toast');x.textContent=m||t('saved');x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+function go(v,a){S.v=v;S.a=a===undefined?null:a;render();scrollTo(0,0)}
+function togLang(){db.lang=db.lang=='ur'?'en':'ur';save();render()}
+function togTheme(){db.theme=document.documentElement.dataset.theme=='dark'?'light':'dark';save();render()}
+const cust=id=>db.c.find(x=>x.id==id),ord=id=>db.o.find(x=>x.id==id);
+const paidOf=o=>db.p.filter(p=>p.oid==o.id).reduce((a,p)=>a+p.amt,0),balOf=o=>o.status=='Cancelled'?0:o.price*o.qty-paidOf(o);
+const stName=s=>db.lang=='ur'?ST.find(x=>x[0]==s)[1]:s;
+function render(){document.documentElement.dataset.theme=db.theme||'';document.documentElement.dir=db.lang=='ur'?'rtl':'ltr';document.body.className=db.lang;
+['home','orders','set'].forEach(k=>{let b=$('n_'+k);b.textContent=t(k);b.className=S.v==k?'on':''});
+let v=S.v,h='';if(v=='home')h=vHome();else if(v=='orders')h=vOrders();else if(v=='set')h=vSet();else if(v=='cust')h=vCust();else if(v=='cf')h=vCF();else if(v=='mf')h=vMF();else if(v=='ms')h=vMS();else if(v=='of')h=vOF();else if(v=='ov')h=vOV();
+$('m').innerHTML=h}
+function bk(to,a){return `<button class="b o np" onclick="go('${to}',${a?`'${a}'`:'null'})">← ${t('back')}</button>`}
+/* HOME */
+function vHome(){let td=today(),mo=td.slice(0,7),O=db.o,act=O.filter(o=>['New','In Progress','Ready'].includes(o.status));
+let inc=db.p.filter(p=>p.date==td).reduce((a,p)=>a+p.amt,0),minc=db.p.filter(p=>p.date.slice(0,7)==mo).reduce((a,p)=>a+p.amt,0),due=O.reduce((a,o)=>a+Math.max(0,balOf(o)),0);
+let q=S.q.trim().toLowerCase(),res=q?db.c.filter(c=>c.phone.includes(q)||c.phone.endsWith(q)||c.name.toLowerCase().includes(q)||c.id.toLowerCase()==q||c.id.toLowerCase().includes(q)):[];
+let st=[[db.c.length,'cust'],[db.c.filter(c=>c.g=='M').length,'men'],[db.c.filter(c=>c.g=='F').length,'wom'],[db.m.length,'meas'],[O.length,'ord'],[act.length,'pend'],[O.filter(o=>o.status=='Ready').length,'ready'],[O.filter(o=>o.status=='Delivered').length,'deliv'],[act.filter(o=>o.ddate==td).length,'today'],[cur()+' '+due,'due'],[cur()+' '+inc,'inc'],[cur()+' '+minc,'minc']];
+let od=act.filter(o=>o.ddate&&o.ddate<td);
+return `<input class="big" id="q" placeholder="🔍 ${t('search')}" value="${e(S.q)}" oninput="S.q=this.value;sr()" inputmode="search"><div id="res">${resH(res,q)}</div>
+<button class="b g big" style="width:100%" onclick="go('cf')">+ ${t('addc')}</button>
+<div class="grid">${st.map(s=>`<div class="st"><b>${s[0]}</b><span>${t(s[1])}</span></div>`).join('')}</div>
+${od.length?`<div class="card"><b>⚠ ${t('overdue')}</b>${od.map(oRow).join('')}</div>`:''}<p style="font-size:12px">${t('hint')}</p>`}
+function resH(r,q){return q?(r.length?`<div class="card">${r.map(c=>`<div class="it" onclick="go('cust','${c.id}')"><b>${e(c.name)}</b> <span class="tag">${c.id}</span><br>${e(c.phone)} · ${c.g=='M'?t('male'):t('female')}</div>`).join('')}</div>`:`<div class="card">${t('none')}</div>`):''}
+function sr(){let q=S.q.trim().toLowerCase(),r=q?db.c.filter(c=>c.phone.includes(q)||c.name.toLowerCase().includes(q)||c.id.toLowerCase().includes(q)):[];$('res').innerHTML=resH(r,q)}
+function oRow(o){let c=cust(o.cid)||{name:'?'};return `<div class="it" onclick="go('ov','${o.id}')"><div class="row"><b>${o.id} · ${e(c.name)}</b><span class="tag">${stName(o.status)}</span></div>${e(o.cloth)} · ${t('ddate')}: ${o.ddate||'-'} · ${t('bal')}: ${cur()} ${balOf(o)}</div>`}
+/* ORDERS TAB */
+function vOrders(){let L=db.o.filter(o=>!S.f||o.status==S.f).slice().reverse();
+return `<select onchange="S.f=this.value;render()"><option value="">${t('ord')}</option>${ST.map(s=>`<option value="${s[0]}" ${S.f==s[0]?'selected':''}>${db.lang=='ur'?s[1]:s[0]}</option>`).join('')}</select><div class="card">${L.length?L.map(oRow).join(''):t('none')}</div>`}
+/* CUSTOMER */
+function vCF(){let c=S.a?cust(S.a):{name:'',phone:'',g:'M',addr:'',notes:''};
+return `${bk(S.a?'cust':'home',S.a)}<div class="card"><h3>${S.a?t('edit'):t('addc')}</h3><label>${t('name')}</label><input id="cn" value="${e(c.name)}"><label>${t('phone')}</label><input id="cp" inputmode="tel" value="${e(c.phone)}"><label>${t('gender')}</label><select id="cg"><option value="M" ${c.g=='M'?'selected':''}>${t('male')}</option><option value="F" ${c.g=='F'?'selected':''}>${t('female')}</option></select><label>${t('addr')}</label><input id="ca" value="${e(c.addr)}"><label>${t('notes')}</label><textarea id="cno" rows="3">${e(c.notes)}</textarea>
+<button class="b g big" onclick="saveC()">${t('done')}</button>${S.a?`<button class="b r" onclick="delC()">${t('del')}</button>`:''}</div>`}
+function saveC(){let n=$('cn').value.trim(),p=$('cp').value.replace(/[\s-]/g,'');if(!n||!p){alert(t('req'));return}
+let d=db.c.find(x=>x.phone==p&&x.id!=S.a);if(d){alert(t('dup'));go('cust',d.id);return}
+let c=S.a?cust(S.a):{id:'C'+String(++db.n.c).padStart(3,'0')};Object.assign(c,{name:n,phone:p,g:$('cg').value,addr:$('ca').value,notes:$('cno').value});if(!S.a)db.c.push(c);save();toast();go('cust',c.id)}
+function delC(){if(!confirm(t('ask')))return;let id=S.a;db.o.filter(o=>o.cid==id).forEach(o=>db.p=db.p.filter(p=>p.oid!=o.id));db.o=db.o.filter(o=>o.cid!=id);db.m=db.m.filter(m=>m.cid!=id);db.c=db.c.filter(c=>c.id!=id);save();go('home')}
+function vCust(){let c=cust(S.a);if(!c)return vHome();let M=db.m.filter(m=>m.cid==c.id).reverse(),O=db.o.filter(o=>o.cid==c.id).reverse(),b=O.reduce((a,o)=>a+Math.max(0,balOf(o)),0);
+return `${bk('home')}<div class="card"><div class="row"><h3>${e(c.name)} <span class="tag">${c.id}</span></h3><button class="b o np" onclick="go('cf','${c.id}')">${t('edit')}</button></div>📞 ${e(c.phone)} · ${c.g=='M'?t('male'):t('female')}<br>${e(c.addr)}<br><i>${e(c.notes)}</i><p><b>${t('bal')}: ${cur()} ${b}</b></p></div>
+<div class="np"><button class="b g" onclick="go('mf',{c:'${c.id}'})">+ ${t('newm')}</button><button class="b g" onclick="go('of',{c:'${c.id}'})">+ ${t('neword')}</button><button class="b o" onclick="window.print()">🖨 ${t('print')}</button></div>
+<div class="card"><b>${t('hist')}</b>${M.length?M.map(m=>`<div class="it" onclick="go('ms','${m.id}')">${m.date} · ${m.g=='M'?t('male'):t('female')} · ${m.unit}</div>`).join(''):`<div>${t('none')}</div>`}</div>
+<div class="card"><b>${t('ord')}</b>${O.length?O.map(oRow).join(''):`<div>${t('none')}</div>`}</div>`}
+/* MEASUREMENTS */
+function flds(g){return g=='M'?MEN:WOM}
+function vMF(){let a=S.a,m=a.id?db.m.find(x=>x.id==a.id):null,cp=a.copy?db.m.find(x=>x.id==a.copy):null,src=m||cp,c=cust(m?m.cid:a.c),g=src?src.g:(a.g||c.g),vals=src?src.v:{},cu=src?src.cust:[],un=src?src.unit:'in';
+let prev=db.m.filter(x=>x.cid==c.id&&x.g==g).reverse();
+return `${bk('cust',c.id)}<div class="card"><h3>${m?t('edit'):t('newm')} – ${e(c.name)}</h3>
+<div class="row np"><select id="mg" style="flex:1" onchange="go('mf',{c:'${c.id}',g:this.value})"><option value="M" ${g=='M'?'selected':''}>${t('male')}</option><option value="F" ${g=='F'?'selected':''}>${t('female')}</option></select>${!m&&prev.length&&!cp?`<button class="b o" onclick="go('mf',{c:'${c.id}',g:'${g}',copy:'${prev[0].id}'})">${t('copym')}</button>`:''}</div>
+<div class="row"><div style="flex:1"><label>${t('unit')}</label><select id="mu"><option value="in" ${un=='in'?'selected':''}>Inches</option><option value="cm" ${un=='cm'?'selected':''}>Centimeters</option></select></div><div style="flex:1"><label>${t('date')}</label><input type="date" id="md" value="${m?m.date:today()}"></div></div>
+${flds(g).map(f=>`<div class="row"><label style="flex:1">${f[1]} – ${f[2]}</label><input style="flex:1" inputmode="decimal" id="f_${f[0]}" value="${e(vals[f[0]]||'')}"></div>`).join('')}
+<b>${t('custom')}</b><div id="cu">${cu.map(cuRow).join('')}</div><button class="b o" onclick="$('cu').insertAdjacentHTML('beforeend',cuRow(['','']))">${t('addf')}</button>
+<label>${t('notes')}</label><textarea id="mn" rows="2">${e(src?src.notes:'')}</textarea><button class="b g big" onclick="saveM('${c.id}','${g}','${m?m.id:''}')">${t('done')}</button></div>`}
+function cuRow(x){return `<div class="row"><input style="flex:2" class="cn" placeholder="${t('name')}" value="${e(x[0])}"><input style="flex:1" class="cv" inputmode="decimal" value="${e(x[1])}"><button class="b r" onclick="this.parentNode.remove()">✕</button></div>`}
+function saveM(cid,g,id){let v={},bad=0;flds(g).forEach(f=>{let x=$('f_'+f[0]).value.trim().replace(',','.');if(x!==''){if(isNaN(+x)||+x<0)bad=1;v[f[0]]=x}});
+let cn=[...document.querySelectorAll('.cn')],cv=[...document.querySelectorAll('.cv')],cu=[];cn.forEach((n,i)=>{if(n.value.trim())cu.push([n.value.trim(),cv[i].value.trim()])});
+if(bad){alert('Invalid number / غلط نمبر');return}if(!Object.keys(v).length&&!cu.length){alert(t('req'));return}
+let m=id?db.m.find(x=>x.id==id):{id:'M'+String(++db.n.m).padStart(4,'0'),cid};Object.assign(m,{g,v,cust:cu,unit:$('mu').value,date:$('md').value||today(),notes:$('mn').value});if(!id)db.m.push(m);save();toast();go('ms',m.id)}
+function sheetH(m,l){let c=cust(m.cid),s=db.shop,F=flds(m.g),rows=F.filter(f=>m.v[f[0]]!==undefined).map(f=>`<tr><td>${l=='ur'?f[1]:l=='en'?f[2]:f[1]+' – '+f[2]}</td><td>${e(m.v[f[0]])} ${m.unit}</td></tr>`).concat(m.cust.map(x=>`<tr><td>${e(x[0])}</td><td>${e(x[1])} ${m.unit}</td></tr>`));
+return `<div class="sheet" dir="${l=='ur'?'rtl':'ltr'}"><h2>NOOR NAP – DIGITAL TAILOR</h2><h3 style="text-align:center;margin:4px">${e(s.name)}</h3><div style="text-align:center;font-size:12px">${e(s.addr)} ${e(s.ph)}</div><hr>
+<table><tr><td>${tt('name',l)}</td><td>${e(c.name)}</td><td>${tt('phone',l)}</td><td>${e(c.phone)}</td></tr><tr><td>ID</td><td>${c.id}</td><td>${tt('gender',l)}</td><td>${m.g=='M'?tt('male',l):tt('female',l)}</td></tr><tr><td>${tt('date',l)}</td><td>${m.date}</td><td>${tt('unit',l)}</td><td>${m.unit}</td></tr></table><br>
+<table>${rows.join('')}</table><p>${tt('notes',l)}: ${e(m.notes)}</p><br><br><div style="display:flex;justify-content:space-between"><span>${tt('sign',l)}: __________</span><span>${e(s.foot)}</span></div></div>`}
+function plSel(){return `<select class="np" onchange="S.pl=this.value;render()"><option value="both" ${S.pl=='both'?'selected':''}>${t('pl')}: ${t('bi')}</option><option value="ur" ${S.pl=='ur'?'selected':''}>اردو</option><option value="en" ${S.pl=='en'?'selected':''}>English</option></select>`}
+function vMS(){let m=db.m.find(x=>x.id==S.a);if(!m)return vHome();return `${bk('cust',m.cid)}${plSel()}<div class="np"><button class="b g" onclick="window.print()">🖨 ${t('print')} / PDF</button><button class="b o" onclick="go('mf',{id:'${m.id}'})">${t('edit')}</button><button class="b r" onclick="delM('${m.id}')">${t('del')}</button></div>${sheetH(m,S.pl)}`}
+function delM(id){if(!confirm(t('ask')))return;let m=db.m.find(x=>x.id==id);db.m=db.m.filter(x=>x.id!=id);save();go('cust',m.cid)}
+/* ORDERS */
+function vOF(){let a=S.a,o=a.id?ord(a.id):{cloth:'',g:'',fabric:'',qty:1,odate:today(),ddate:'',price:'',status:'New',instr:'',mid:''},c=cust(o.cid||a.c),g=o.g||c.g,M=db.m.filter(m=>m.cid==c.id);
+return `${bk(a.id?'ov':'cust',a.id||c.id)}<div class="card"><h3>${a.id?t('edit'):t('neword')} – ${e(c.name)}</h3><label>${t('cloth')}</label><input id="oc" value="${e(o.cloth)}" placeholder="Shalwar Kameez / Suit"><label>${t('gender')}</label><select id="og"><option value="M" ${g=='M'?'selected':''}>${t('male')}</option><option value="F" ${g=='F'?'selected':''}>${t('female')}</option></select>
+<label>${t('refm')}</label><select id="om"><option value="">-</option>${M.map(m=>`<option value="${m.id}" ${o.mid==m.id?'selected':''}>${m.id} · ${m.date}</option>`).join('')}</select><label>${t('fabric')}</label><input id="of" value="${e(o.fabric)}"><div class="row"><div style="flex:1"><label>${t('qty')}</label><input id="oq" type="number" min="1" value="${o.qty}"></div><div style="flex:1"><label>${t('price')}</label><input id="op" type="number" min="0" inputmode="decimal" value="${o.price}"></div></div>
+<div class="row"><div style="flex:1"><label>${t('odate')}</label><input type="date" id="od" value="${o.odate}"></div><div style="flex:1"><label>${t('ddate')}</label><input type="date" id="odd" value="${o.ddate}"></div></div>
+${a.id?'':`<label>${t('adv')}</label><input id="oa" type="number" min="0" inputmode="decimal" value="0">`}<label>${t('status')}</label><select id="os">${ST.map(s=>`<option value="${s[0]}" ${o.status==s[0]?'selected':''}>${db.lang=='ur'?s[1]:s[0]}</option>`).join('')}</select><label>${t('instr')}</label><textarea id="oi" rows="2">${e(o.instr)}</textarea><button class="b g big" onclick="saveO('${c.id}','${a.id||''}')">${t('done')}</button></div>`}
+function saveO(cid,id){let cl=$('oc').value.trim(),q=+$('oq').value,p=+$('op').value;if(!cl||q<1||p<0||$('op').value===''){alert(t('req'));return}
+let adv=id?0:+$('oa').value||0;if(adv>p*q){alert('Advance > Total');return}
+let o=id?ord(id):{id:'O'+String(++db.n.o).padStart(4,'0'),cid};Object.assign(o,{cloth:cl,g:$('og').value,mid:$('om').value,fabric:$('of').value,qty:q,price:p,odate:$('od').value,ddate:$('odd').value,status:$('os').value,instr:$('oi').value});
+if(!id){db.o.push(o);if(adv>0)db.p.push({id:'P'+Date.now(),oid:o.id,amt:adv,date:o.odate||today()})}save();toast();go('ov',o.id)}
+function vOV(){let o=ord(S.a);if(!o)return vHome();let c=cust(o.cid),P=db.p.filter(p=>p.oid==o.id),tot=o.price*o.qty;
+return `${bk('cust',c.id)}${plSel()}<div class="np"><button class="b g" onclick="window.print()">🖨 ${t('print')} / PDF</button><button class="b o" onclick="go('of',{id:'${o.id}'})">${t('edit')}</button><button class="b r" onclick="delO('${o.id}')">${t('del')}</button></div>${recH(o,c,P,tot,S.pl)}
+<div class="card np"><b>${t('addpay')}</b><div class="row"><input id="pa" type="number" min="0" inputmode="decimal" style="flex:1" placeholder="${t('amt')}"><input id="pd" type="date" value="${today()}" style="flex:1"></div><button class="b g" onclick="addP('${o.id}')">${t('addpay')}</button>
+${P.map(p=>`<div class="row it"><span>${p.date} · ${cur()} ${p.amt}</span><button class="b r" onclick="delP('${p.id}')">✕</button></div>`).join('')}</div>`}
+function recH(o,c,P,tot,l){let s=db.shop,pd=paidOf(o);return `<div class="sheet" dir="${l=='ur'?'rtl':'ltr'}"><h2>NOOR NAP</h2><h3 style="text-align:center;margin:4px">${e(s.name)}</h3><div style="text-align:center;font-size:12px">${e(s.addr)} ${e(s.ph)}</div><hr><h4 style="text-align:center">${tt('receipt',l)}</h4>
+<table><tr><td>${tt('ord',l)} #</td><td>${o.id}</td><td>${tt('date',l)}</td><td>${o.odate}</td></tr><tr><td>${tt('name',l)}</td><td>${e(c.name)}</td><td>${tt('phone',l)}</td><td>${e(c.phone)}</td></tr><tr><td>${tt('cloth',l)}</td><td colspan="3">${e(o.cloth)} × ${o.qty} ${e(o.fabric)} (${o.g=='M'?tt('male',l):tt('female',l)})</td></tr><tr><td>${tt('ddate',l)}</td><td>${o.ddate||'-'}</td><td>${tt('status',l)}</td><td>${stName(o.status)}</td></tr>
+<tr><td>${tt('total',l)}</td><td>${cur()} ${tot}</td><td>${tt('paid',l)}</td><td>${cur()} ${pd}</td></tr><tr><td colspan="2"><b>${tt('bal',l)}</b></td><td colspan="2"><b>${cur()} ${balOf(o)}</b></td></tr></table><p>${e(o.instr)}</p><p style="text-align:center">${e(s.foot)}</p></div>`}
+function addP(oid){let a=+$('pa').value,d=$('pd').value||today(),o=ord(oid);if(!(a>0)){alert(t('req'));return}if(a>balOf(o)){alert('Amount > Balance');return}
+if(db.p.some(p=>p.oid==oid&&p.amt==a&&p.date==d)&&!confirm(t('dupp')))return;db.p.push({id:'P'+Date.now(),oid,amt:a,date:d});save();toast();render()}
+function delP(id){if(!confirm(t('ask')))return;db.p=db.p.filter(p=>p.id!=id);save();render()}
+function delO(id){if(!confirm(t('ask')))return;let o=ord(id);db.p=db.p.filter(p=>p.oid!=id);db.o=db.o.filter(x=>x.id!=id);save();go('cust',o.cid)}
+/* SETTINGS */
+function vSet(){let s=db.shop;return `<div class="card"><h3>${t('set')}</h3><label>${t('shop')}</label><input id="sn" value="${e(s.name)}"><label>${t('shopaddr')}</label><input id="sa" value="${e(s.addr)}"><label>${t('shopph')}</label><input id="sp" value="${e(s.ph)}"><label>${t('cur')}</label><input id="sc" value="${e(s.cur)}"><label>${t('foot')}</label><input id="sf" value="${e(s.foot)}"><button class="b g big" onclick="saveS()">${t('done')}</button></div>
+<div class="card"><button class="b g" onclick="expB()">⬇ ${t('bk')}</button><label class="b" style="display:inline-block;cursor:pointer">⬆ ${t('rs')}<input type="file" accept=".json" hidden onchange="impB(this)"></label><p>${t('lastbk')}: ${db.bk||'-'}</p></div>
+<div class="card" style="font-size:13px"><b>NOOR NAP – Digital Tailor</b><br>Malik Arslan ul Haq · D-13 Islamabad<br>malikarslan7272329@gmail.com · 03097272329<br><i>ہر درزی کا ڈیجیٹل ناپ رجسٹر</i></div>`}
+function saveS(){db.shop={name:$('sn').value,addr:$('sa').value,ph:$('sp').value,cur:$('sc').value,foot:$('sf').value};save();toast()}
+function expB(){db.bk=today();save();let u=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='noornap-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();render()}
+function impB(i){let f=i.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.c)||!Array.isArray(d.m)||!Array.isArray(d.o)||!Array.isArray(d.p))throw 0;if(!confirm('Replace ALL current records? / موجودہ ریکارڈ بدل دیں؟'))return;db=Object.assign(db,d);save();toast();go('home')}catch(x){alert('Invalid backup file')}};r.readAsText(f)}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
